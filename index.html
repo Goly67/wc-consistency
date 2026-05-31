@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Workout Reminder</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="brand-mark">WR</span>
+          <div>
+            <h1>Workout Reminder</h1>
+            <p id="todayLabel">Today</p>
+          </div>
+        </div>
+
+        <nav class="tabs" aria-label="App views">
+          <button class="tab is-active" data-view="daily" type="button">Daily</button>
+          <button class="tab" data-view="schedule" type="button">Schedule</button>
+          <button class="tab" data-view="reports" type="button">Reports</button>
+          <button class="tab" data-view="data" type="button">Data</button>
+        </nav>
+
+        <section class="next-panel">
+          <span class="eyebrow">Next Session</span>
+          <h2 id="nextWorkoutTitle">Loading</h2>
+          <p id="nextWorkoutMeta"></p>
+          <button id="enableReminders" class="secondary-action" type="button">
+            Enable reminders
+          </button>
+        </section>
+      </aside>
+
+      <main class="main-panel">
+        <section id="dailyView" class="view is-active" aria-labelledby="dailyHeading">
+          <div class="view-header">
+            <div>
+              <span class="eyebrow">Daily Reset</span>
+              <h2 id="dailyHeading">Today Checklist</h2>
+            </div>
+            <div class="summary-strip" aria-label="Daily summary">
+              <span><strong id="dailyDone">0</strong> done</span>
+              <span><strong id="dailyTotal">0</strong> total</span>
+              <span><strong id="dailyPercent">0%</strong></span>
+            </div>
+          </div>
+
+          <div class="today-tools">
+            <label>
+              Workout day
+              <select id="todayWorkout"></select>
+            </label>
+            <label>
+              Weight kg
+              <input id="todayWeight" type="number" step="0.1" min="0" placeholder="0.0" />
+            </label>
+            <label>
+              Mood / energy
+              <input id="todayMood" type="text" maxlength="40" placeholder="Steady" />
+            </label>
+          </div>
+
+          <div id="checklist" class="checklist"></div>
+        </section>
+
+        <section id="scheduleView" class="view" aria-labelledby="scheduleHeading">
+          <div class="view-header">
+            <div>
+              <span class="eyebrow">Weekly Plan</span>
+              <h2 id="scheduleHeading">Schedule List</h2>
+            </div>
+            <button id="resetSchedule" class="secondary-action" type="button">Reset schedule</button>
+          </div>
+          <div id="scheduleList" class="schedule-list"></div>
+        </section>
+
+        <section id="reportsView" class="view" aria-labelledby="reportsHeading">
+          <div class="view-header">
+            <div>
+              <span class="eyebrow">Saved History</span>
+              <h2 id="reportsHeading">Weekly And Monthly Report</h2>
+            </div>
+            <button id="saveReportNote" class="primary-action" type="button">Save report note</button>
+          </div>
+
+          <div class="report-grid">
+            <section class="report-panel">
+              <h3>This Week</h3>
+              <div id="weekStats" class="stat-grid"></div>
+              <label>
+                Weekly note
+                <textarea id="weeklyNote" rows="5"></textarea>
+              </label>
+            </section>
+            <section class="report-panel">
+              <h3>This Month</h3>
+              <div id="monthStats" class="stat-grid"></div>
+              <label>
+                Monthly note
+                <textarea id="monthlyNote" rows="5"></textarea>
+              </label>
+            </section>
+          </div>
+
+          <section class="history-panel">
+            <h3>Recent Days</h3>
+            <div id="historyList" class="history-list"></div>
+          </section>
+        </section>
+
+        <section id="dataView" class="view" aria-labelledby="dataHeading">
+          <div class="view-header">
+            <div>
+              <span class="eyebrow">Local Storage</span>
+              <h2 id="dataHeading">Backup And Restore</h2>
+            </div>
+          </div>
+
+          <div class="data-actions">
+            <button id="exportData" class="primary-action" type="button">Export data</button>
+            <label class="file-button">
+              Import data
+              <input id="importData" type="file" accept="application/json" />
+            </label>
+            <button id="clearToday" class="secondary-action" type="button">Clear today</button>
+            <button id="clearAll" class="danger-action" type="button">Clear all local data</button>
+          </div>
+
+          <textarea id="dataPreview" class="data-preview" rows="14" readonly></textarea>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="itemDialog">
+      <form method="dialog" class="dialog-form">
+        <h2 id="dialogTitle">Edit item</h2>
+        <input id="dialogItemId" type="hidden" />
+        <label>
+          Section
+          <select id="dialogSection"></select>
+        </label>
+        <label>
+          Text
+          <textarea id="dialogText" rows="4" required></textarea>
+        </label>
+        <div class="dialog-actions">
+          <button class="secondary-action" value="cancel" type="submit">Cancel</button>
+          <button id="dialogSave" class="primary-action" value="save" type="submit">Save</button>
+        </div>
+      </form>
+    </dialog>
+
+    <template id="sectionTemplate">
+      <section class="section-panel">
+        <div class="section-header">
+          <h3></h3>
+          <button class="add-item secondary-action" type="button">Add item</button>
+        </div>
+        <div class="section-items"></div>
+      </section>
+    </template>
+
+    <template id="itemTemplate">
+      <article class="check-item">
+        <label class="check-row">
+          <input type="checkbox" />
+          <span></span>
+        </label>
+        <div class="item-actions">
+          <button class="edit-item" type="button">Edit</button>
+          <button class="delete-item" type="button">Delete</button>
+        </div>
+      </article>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
